@@ -149,7 +149,7 @@
          * P contiene los 27 participantes ordenados por núcleo familiar:
          * G1: [0..2] | G2: [3..8] | G3: [9..14] | G4: [15..17] | G5: [18..21] | G6: [22..24] | G7: [25..26]
          * D mapea cada token a [indiceDador, indiceReceptorCifrado].
-         * Fórmula de decodificación: indiceReceptor = (indiceReceptorCifrado - 19 + 27) % 27
+         * Fórmula de decodificación: indiceReceptor = (indiceReceptorCifrado - 22 + 27) % 27
          */
         const P = [
             "Andrés", "Dayan", "Jacobo",
@@ -162,15 +162,15 @@
         ];
 
         const D = {
-            "v8k2m4": [0, 2],   "n5p9w1": [1, 14],  "q3t7x6": [2, 23],
-            "b6r1z8": [3, 9],   "f4y8c2": [4, 17],  "m9d3h5": [5, 25],
-            "w2j6l7": [6, 1],   "z7s4g9": [7, 11],  "c1v5n3": [8, 21],
-            "p8x2k6": [9, 6],   "t4b9q1": [10, 15], "h7n3r5": [11, 19],
-            "g2m8w4": [12, 0],  "d9f1y7": [13, 24], "s5l6z3": [14, 10],
-            "y3c7p8": [15, 7],  "r6w4v2": [16, 13], "k1q8b9": [17, 22],
-            "x4h5t3": [18, 26], "j9z2m6": [19, 4],  "l2g7d1": [20, 8],
-            "e8p3n4": [21, 16], "a7v9f5": [22, 12], "u3r6s8": [23, 20],
-            "i6k1c9": [24, 3],  "o5b4j2": [25, 18], "n8t3q7": [26, 5]
+            "f9k3w2": [0, 4],   "m2x7p5": [1, 13],  "t6v4n8": [2, 18],
+            "r3b8z1": [3, 10],  "c7h2q9": [4, 21],  "w5d6y4": [5, 25],
+            "j1n9s3": [6, 2],   "k8p4l7": [7, 15],  "z4g2r6": [8, 23],
+            "b9t5m1": [9, 1],   "v3w8c7": [10, 12], "n6f1x4": [11, 19],
+            "p2y7h9": [12, 26], "s8l3d5": [13, 6],  "g4q9k2": [14, 17],
+            "h7z2v8": [15, 0],  "d1r6b3": [16, 8],  "y5m4w9": [17, 14],
+            "x2c8t6": [18, 22], "q9j5n1": [19, 5],  "l4s7p3": [20, 11],
+            "e6v1g8": [21, 24], "a3k9f2": [22, 7],  "u8d4r7": [23, 20],
+            "i5w2z9": [24, 3],  "o7b6m4": [25, 16], "n1h8y5": [26, 9]
         };
 
         const params = new URLSearchParams(window.location.search);
@@ -182,7 +182,7 @@
             document.getElementById('btn-revelar').style.display = 'none';
         } else {
             const [gIdx, rEnc] = D[id];
-            const rIdx = (rEnc - 19 + P.length) % P.length;
+            const rIdx = (rEnc - 22 + P.length) % P.length;
             document.getElementById('saludo').innerText = `Hola ${P[gIdx]}`;
             document.getElementById('nombre-receptor').innerText = P[rIdx];
         }
