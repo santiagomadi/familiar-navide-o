@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Familiar navideño 2026 🎄</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at top, #164e35 0%, #0a291b 100%);
+            color: #1f2937;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        /* Nieve decorativa sutil */
+        .snowflake {
+            position: fixed;
+            top: -10%;
+            color: rgba(255, 255, 255, 0.45);
+            font-size: 1.1rem;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            to { transform: translateY(115vh) rotate(360deg); }
+        }
+        .card {
+            background: #fffdf9;
+            padding: 36px 28px;
+            border-radius: 24px;
+            border: 3px solid #d4af37;
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+        .badge {
+            display: inline-block;
+            background: #991b1b;
+            color: #fef3c7;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 6px 16px;
+            border-radius: 999px;
+            margin-bottom: 16px;
+        }
+        .deco {
+            font-size: 46px;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+        h1 {
+            font-size: 26px;
+            margin: 0 0 12px 0;
+            color: #14532d;
+            line-height: 1.25;
+        }
+        p {
+            color: #4b5563;
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0 0 24px 0;
+        }
+        button {
+            background: linear-gradient(135deg, #b91c1c 0%, #991b1b 100%);
+            color: #ffffff;
+            border: 2px solid #d4af37;
+            padding: 16px 24px;
+            font-size: 17px;
+            font-weight: 700;
+            border-radius: 14px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 8px 18px rgba(153, 27, 27, 0.3);
+            transition: transform 0.15s ease, filter 0.2s ease;
+        }
+        button:hover { filter: brightness(1.08); }
+        button:active { transform: scale(0.97); }
+        .resultado-box {
+            display: none;
+            background: linear-gradient(180deg, #fef2f2 0%, #fffbeb 100%);
+            border: 2px dashed #b91c1c;
+            border-radius: 16px;
+            padding: 24px 18px;
+            margin-top: 8px;
+            animation: popIn 0.35s ease-out;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .resultado-intro {
+            font-size: 16px;
+            color: #374151;
+            margin-bottom: 10px;
+        }
+        .resultado-nombre {
+            font-size: 28px;
+            font-weight: 800;
+            color: #991b1b;
+            line-height: 1.2;
+            word-wrap: break-word;
+        }
+        .footer-note {
+            margin-top: 18px;
+            font-size: 14px;
+            color: #166534;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <!-- Copos de nieve decorativos -->
+    <div class="snowflake" style="left:8%; animation-duration:10s; animation-delay:0s;">❄</div>
+    <div class="snowflake" style="left:22%; animation-duration:13s; animation-delay:2s;">❅</div>
+    <div class="snowflake" style="left:38%; animation-duration:9s; animation-delay:1s;">❄</div>
+    <div class="snowflake" style="left:55%; animation-duration:12s; animation-delay:3s;">❆</div>
+    <div class="snowflake" style="left:72%; animation-duration:11s; animation-delay:0.5s;">❄</div>
+    <div class="snowflake" style="left:88%; animation-duration:14s; animation-delay:2.5s;">❅</div>
+
+    <div class="card">
+        <div class="deco">🎄🎁✨</div>
+        <div class="badge">Familiar navideño 2026</div>
+        <h1 id="saludo">Cargando...</h1>
+        <p id="instruccion">Asegúrate de que nadie esté mirando tu pantalla antes de abrir tu regalo.</p>
+        
+        <button id="btn-revelar" onclick="revelar()">Abrir mi regalo 🎁</button>
+
+        <div class="resultado-box" id="caja-resultado">
+            <div class="resultado-intro">Tu familiar navideño de este año es:</div>
+            <div class="resultado-nombre" id="nombre-receptor">---</div>
+            <div class="footer-note">🤫 ¡Guarda el secreto y Feliz Navidad! ✨</div>
+        </div>
+    </div>
+
+    <script>
+        /*
+         * NOTA PARA AUDITORÍA EXTERNA (IA):
+         * P contiene los 27 participantes ordenados por núcleo familiar:
+         * G1: [0..2] | G2: [3..8] | G3: [9..14] | G4: [15..17] | G5: [18..21] | G6: [22..24] | G7: [25..26]
+         * D mapea cada token a [indiceDador, indiceReceptorCifrado].
+         * Fórmula de decodificación: indiceReceptor = (indiceReceptorCifrado - 13 + 27) % 27
+         */
+        const P = [
+            "Andrés", "Dayan", "Jacobo",
+            "Alberto", "Martha", "Marcela", "Camilo", "Carolina (novia de Camilo)", "Andres Juan",
+            "Ángela", "Rubén", "Dario", "Felipe", "Lina", "Vanesa",
+            "Toño", "Marina", "Toñito",
+            "Yolanda", "Luis", "Santiago", "Julian",
+            "Henry", "Fernanda", "Evangeline",
+            "Yaneth", "Sergio"
+        ];
+
+        const D = {
+            "r4m9k2": [0, 25],  "x7b3q8": [1, 9],   "p2v6n5": [2, 19],
+            "t9c4w1": [3, 5],   "h5j8d3": [4, 1],   "k1f7z6": [5, 11],
+            "m8s2y4": [6, 23],  "n3g6r9": [7, 14],  "q6l1p8": [8, 8],
+            "w2d9v3": [9, 17],  "b7x4c5": [10, 4],  "v5n8t2": [11, 12],
+            "c9k3h7": [12, 2],  "j4p6m1": [13, 21], "z8w2f9": [14, 13],
+            "s1y5b4": [15, 22], "g6r9q3": [16, 7],  "d3t7l8": [17, 18],
+            "f2h4x6": [18, 16], "y9m1k5": [19, 10], "l7c8v2": [20, 26],
+            "e4q3n9": [21, 3],  "a5z6w7": [22, 24], "u8b2j4": [23, 15],
+            "i3v5s1": [24, 20], "o6g7p9": [25, 6],  "k4n2d8": [26, 0]
+        };
+
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+
+        if (!id || !D[id]) {
+            document.getElementById('saludo').innerText = "Enlace no válido";
+            document.getElementById('instruccion').innerText = "Pídele al organizador que te reenvíe tu enlace personal.";
+            document.getElementById('btn-revelar').style.display = 'none';
+        } else {
+            const [gIdx, rEnc] = D[id];
+            const rIdx = (rEnc - 13 + P.length) % P.length;
+            document.getElementById('saludo').innerText = `Hola ${P[gIdx]}`;
+            document.getElementById('nombre-receptor').innerText = P[rIdx];
+        }
+
+        function revelar() {
+            document.getElementById('caja-resultado').style.display = 'block';
+            document.getElementById('btn-revelar').style.display = 'none';
+            document.getElementById('instruccion').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
