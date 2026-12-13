@@ -19,7 +19,6 @@
             overflow: hidden;
             position: relative;
         }
-        /* Nieve decorativa sutil */
         .snowflake {
             position: fixed;
             top: -10%;
@@ -122,7 +121,6 @@
     </style>
 </head>
 <body>
-    <!-- Copos de nieve decorativos -->
     <div class="snowflake" style="left:8%; animation-duration:10s; animation-delay:0s;">❄</div>
     <div class="snowflake" style="left:22%; animation-duration:13s; animation-delay:2s;">❅</div>
     <div class="snowflake" style="left:38%; animation-duration:9s; animation-delay:1s;">❄</div>
@@ -151,7 +149,7 @@
          * P contiene los 27 participantes ordenados por núcleo familiar:
          * G1: [0..2] | G2: [3..8] | G3: [9..14] | G4: [15..17] | G5: [18..21] | G6: [22..24] | G7: [25..26]
          * D mapea cada token a [indiceDador, indiceReceptorCifrado].
-         * Fórmula de decodificación: indiceReceptor = (indiceReceptorCifrado - 13 + 27) % 27
+         * Fórmula de decodificación: indiceReceptor = (indiceReceptorCifrado - 19 + 27) % 27
          */
         const P = [
             "Andrés", "Dayan", "Jacobo",
@@ -164,15 +162,15 @@
         ];
 
         const D = {
-            "r4m9k2": [0, 25],  "x7b3q8": [1, 9],   "p2v6n5": [2, 19],
-            "t9c4w1": [3, 5],   "h5j8d3": [4, 1],   "k1f7z6": [5, 11],
-            "m8s2y4": [6, 23],  "n3g6r9": [7, 14],  "q6l1p8": [8, 8],
-            "w2d9v3": [9, 17],  "b7x4c5": [10, 4],  "v5n8t2": [11, 12],
-            "c9k3h7": [12, 2],  "j4p6m1": [13, 21], "z8w2f9": [14, 13],
-            "s1y5b4": [15, 22], "g6r9q3": [16, 7],  "d3t7l8": [17, 18],
-            "f2h4x6": [18, 16], "y9m1k5": [19, 10], "l7c8v2": [20, 26],
-            "e4q3n9": [21, 3],  "a5z6w7": [22, 24], "u8b2j4": [23, 15],
-            "i3v5s1": [24, 20], "o6g7p9": [25, 6],  "k4n2d8": [26, 0]
+            "v8k2m4": [0, 2],   "n5p9w1": [1, 14],  "q3t7x6": [2, 23],
+            "b6r1z8": [3, 9],   "f4y8c2": [4, 17],  "m9d3h5": [5, 25],
+            "w2j6l7": [6, 1],   "z7s4g9": [7, 11],  "c1v5n3": [8, 21],
+            "p8x2k6": [9, 6],   "t4b9q1": [10, 15], "h7n3r5": [11, 19],
+            "g2m8w4": [12, 0],  "d9f1y7": [13, 24], "s5l6z3": [14, 10],
+            "y3c7p8": [15, 7],  "r6w4v2": [16, 13], "k1q8b9": [17, 22],
+            "x4h5t3": [18, 26], "j9z2m6": [19, 4],  "l2g7d1": [20, 8],
+            "e8p3n4": [21, 16], "a7v9f5": [22, 12], "u3r6s8": [23, 20],
+            "i6k1c9": [24, 3],  "o5b4j2": [25, 18], "n8t3q7": [26, 5]
         };
 
         const params = new URLSearchParams(window.location.search);
@@ -184,7 +182,7 @@
             document.getElementById('btn-revelar').style.display = 'none';
         } else {
             const [gIdx, rEnc] = D[id];
-            const rIdx = (rEnc - 13 + P.length) % P.length;
+            const rIdx = (rEnc - 19 + P.length) % P.length;
             document.getElementById('saludo').innerText = `Hola ${P[gIdx]}`;
             document.getElementById('nombre-receptor').innerText = P[rIdx];
         }
