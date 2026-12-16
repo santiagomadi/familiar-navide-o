@@ -270,7 +270,7 @@
      * P contiene los 28 participantes ordenados por núcleo familiar (longitud N = 28):
      * G1: [0..2] | G2: [3..8] | G3: [9..15] | G4: [16..18] | G5: [19..22] | G6: [23..25] | G7: [26..27]
      * D mapea cada token a [indiceDador, indiceReceptorCifrado].
-     * Fórmula de decodificación: indiceReceptor = (indiceReceptorCifrado - 15 + 28) % 28
+     * Fórmula de decodificación: indiceReceptor = (indiceReceptorCifrado - K + 28) % 28
      */
     const P = [
         "Andrés", "Dayan", "Jacobo",
@@ -283,18 +283,19 @@
     ];
 
     const D = {
-        "q2m8x4": [0, 24],  "w7p3k9": [1, 16],  "e5v1n6": [2, 26],
-        "r9t4z2": [3, 10],  "t3h8c5": [4, 27],  "y6d2f9": [5, 19],
-        "u1j7l4": [6, 12],  "i8s5g3": [7, 17],  "o4b9w7": [8, 23],
-        "p2n6r1": [9, 20],  "a7f3m8": [10, 4],  "s5k9y2": [11, 25],
-        "d1x6q4": [12, 1],  "f8z2v7": [13, 21], "g3c7t5": [14, 2],
-        "h9l4b1": [15, 7],  "j2w8n6": [16, 22], "k6p1r9": [17, 3],
-        "l4m7d3": [18, 11], "z9y2s5": [19, 13], "x3v8g6": [20, 27],
-        "c7b1j4": [21, 5],  "v2n5k8": [22, 18], "b6r9f2": [23, 14],
-        "n1t4w7": [24, 8],  "m8q3y5": [25, 0],  "a5s2d7": [26, 15],
-        "e9g6h3": [27, 6]
+        "0peblc": [0, 17], "7olqqa": [1, 22], "0cbugp": [2, 21],
+        "64x22b": [3, 13], "n6ce52": [4, 23], "2zfnfw": [5, 20],
+        "ggtyzi": [6, 24], "ltcqec": [7, 7], "d88ccz": [8, 2],
+        "3svt3n": [9, 6], "ugd1g3": [10, 11], "0kjvll": [11, 1],
+        "26oh2h": [12, 16], "pvjxjd": [13, 27], "vi1jci": [14, 9],
+        "64ghnu": [15, 19], "6xcvfw": [16, 5], "wdfdq5": [17, 10],
+        "32co82": [18, 12], "hz7ve4": [19, 0], "e7da2h": [20, 15],
+        "ap37d3": [21, 25], "rrk4ay": [22, 26], "f3m9te": [23, 18],
+        "u7rvbl": [24, 3], "lvtnea": [25, 4], "7wgyjf": [26, 14],
+        "4if9hv": [27, 8]
     };
 
+    const K = 11; // desplazamiento modular
     const params = new URLSearchParams(window.location.search);
     const id = params.get('id');
 
@@ -304,7 +305,7 @@
         document.getElementById('zona-regalo').style.display = 'none';
     } else {
         const [gIdx, rEnc] = D[id];
-        const rIdx = (rEnc - 15 + P.length) % P.length;
+        const rIdx = (rEnc - K + P.length) % P.length;
         document.getElementById('saludo').innerText = `Hola ${P[gIdx]}`;
         document.getElementById('nombre-receptor').innerText = P[rIdx];
     }
